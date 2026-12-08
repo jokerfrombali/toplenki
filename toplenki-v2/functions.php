@@ -37,6 +37,7 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('tl-style', get_stylesheet_uri(), array(), TL_VER);
     wp_enqueue_style('tl-v2', get_template_directory_uri() . '/assets/css/v2.css', array('tl-style'), TL_VER);
     wp_enqueue_script('tl-shop', get_template_directory_uri() . '/assets/js/shop.js', array(), TL_VER . '.' . filemtime(get_template_directory() . '/assets/js/shop.js'), array('strategy' => 'defer', 'in_footer' => true));
+    wp_enqueue_script('tl-search', get_template_directory_uri() . '/assets/js/search.js', array(), TL_VER . '.' . filemtime(get_template_directory() . '/assets/js/search.js'), array('strategy' => 'defer', 'in_footer' => true));
     wp_enqueue_script('tl-v2', get_template_directory_uri() . '/assets/js/v2.js', array(), TL_VER, array('strategy' => 'defer', 'in_footer' => true));
     wp_enqueue_style('tl-v2', get_template_directory_uri() . '/assets/css/v2.css', array('tl-style'), TL_VER);
     wp_enqueue_script('tl-v2', get_template_directory_uri() . '/assets/js/v2.js', array(), TL_VER, array('strategy' => 'defer', 'in_footer' => true));
@@ -303,3 +304,12 @@ function tl_order() {
     wp_mail(tl_opt('rfq_to') ?: get_option('admin_email'), 'Заказ ' . $num . ' с сайта ТОП плёнки', $body);
     $out(array('ok' => true, 'num' => $num));
 }
+
+/* ---------- каталог и поиск ---------- */
+function tl_cat_photo($slug) {
+    $m = array('arkhitekturnye-plenki' => 'facade', 'solntsezashchitnye-plenki' => 'living', 'zerkalnye-plenki' => 'office', 'atermalnye-i-teplozashchitnye-plenki' => 'windows', 'broniruyushchie-plenki' => 'interior', 'dekorativnye-i-matovye-plenki' => 'light', 'avtomobilnye-plenki' => 'car', 'instrumenty-dlya-tonirovki' => 'installer');
+    return tl_photo(isset($m[$slug]) ? $m[$slug] : 'windows');
+}
+add_action('wp_head', function () {
+    echo '<script>window.TLSEARCH=' . wp_json_encode(array('index' => get_theme_file_uri('assets/search.json'), 'home' => home_url('/'))) . ';</script>';
+}, 1);

@@ -17,7 +17,7 @@ $sibs = array(); if ($post->post_parent) { foreach (tl_kids($post->post_parent, 
 <?php else: ?>
 <div class="prod__price">Цена по запросу</div>
 <?php endif; ?>
-<div class="prod__cta"><a class="btn btn--line" data-rfq href="#kp">Задать вопрос</a><a class="btn btn--line" href="<?php echo esc_attr(tl_tel(tl_opt('phone1'))); ?>"><?php echo esc_html(tl_opt('phone1')); ?></a></div>
+<div class="prod__cta"><a class="btn btn--line" data-rfq href="#kp">Задать вопрос</a></div>
 <ul class="badges"><li>Рулоны и отрезы</li><li>Доставка по России</li><li>Монтаж в Москве и МО</li></ul></div></div>
 <?php if ($pr): ?><h2>Размеры и цены</h2><table class="tbl"><thead><tr><th>Размер</th><th>Цена, ориентир</th></tr></thead><tbody><?php foreach ($pr[2] as $r): ?><tr><td><?php echo esc_html($r[0]); ?></td><td><?php echo esc_html(tl_money($r[1])); ?></td></tr><?php endforeach; ?></tbody></table><?php endif; ?>
 <?php if ($props): ?><h2>Характеристики</h2><table class="tbl"><tbody><?php foreach ($props as $r): ?><tr><th><?php echo esc_html($r[0]); ?></th><td><?php echo esc_html($r[1]); ?></td></tr><?php endforeach; ?></tbody></table><?php endif; ?>
