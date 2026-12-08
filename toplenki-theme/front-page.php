@@ -17,6 +17,12 @@ $tasks = array(array('Балкон и лоджия', 'catalog/solntsezashchitnye
 <section class="block"><div class="block__head"><h2>Подберите плёнку под задачу</h2></div><div class="tasks">
 <?php foreach ($tasks as $t): $p = get_page_by_path($t[1]); if (!$p) continue; ?><a class="task" href="<?php echo esc_url(get_permalink($p)); ?>" style="--img:url('<?php echo esc_url(tl_photo($t[2])); ?>')"><span><?php echo esc_html($t[0]); ?></span></a><?php endforeach; ?></div></section>
 
+<section class="block people"><div class="people__txt"><span class="tag tag--d">Живое общение</span><h2>С вами работают люди, а не форма на сайте</h2><p>Менеджер уточнит задачу, подскажет плёнку и честно скажет, когда она не нужна. Мастер приедет на замер и объяснит, что будет с окном и светом после монтажа.</p>
+<ul class="ticks"><li>Отвечаем на звонок и в мессенджерах в рабочее время</li><li>Выезжаем на замер по Москве и МО</li><li>Объясняем без жаргона, как ухаживать за плёнкой</li></ul><a class="btn" data-rfq href="#kp">Поговорить с менеджером</a></div>
+<div class="people__img"><img src="<?php echo esc_url(tl_photo('team')); ?>" alt="Консультация: менеджер и клиент обсуждают подбор плёнки" width="1200" height="800" loading="lazy"></div></section>
+
+<section class="trio" aria-label="Для кого плёнки"><figure><img src="<?php echo esc_url(tl_photo('family')); ?>" alt="Семья дома у окна" loading="lazy"><figcaption><b>Дом без жары</b>меньше нагрева и бликов, мебель не выгорает</figcaption></figure><figure><img src="<?php echo esc_url(tl_photo('light')); ?>" alt="Женщина читает у окна" loading="lazy"><figcaption><b>Свет без слепящего солнца</b>комфорт у окна в любое время дня</figcaption></figure><figure><img src="<?php echo esc_url(tl_photo('installer')); ?>" alt="Мастер клеит плёнку" loading="lazy"><figcaption><b>Аккуратный монтаж</b>без пузырей, пыли и сюрпризов</figcaption></figure></section>
+
 <section class="block"><div class="block__head"><h2>Каталог плёнок</h2><a class="more" href="<?php echo esc_url(home_url('/catalog/')); ?>">Весь каталог →</a></div>
 <div class="cats"><?php foreach ($cats as $c): $s = $c->post_name; $n = count(tl_all_products($c->ID)); ?>
 <a class="cat" href="<?php echo esc_url(get_permalink($c)); ?>"><div class="cat__img" style="background-image:url('<?php echo esc_url(tl_photo(isset($ph[$s]) ? $ph[$s] : 'windows')); ?>')"></div><div class="cat__body"><b><?php echo esc_html($c->post_title); ?></b><span><?php echo $n ? (int) $n . ' товаров' : 'Подробнее'; ?></span></div></a><?php endforeach; ?></div></section>
