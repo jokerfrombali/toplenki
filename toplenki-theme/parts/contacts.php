@@ -1,0 +1,3 @@
+<?php if (!defined('ABSPATH')) exit; $id = get_the_ID(); ?>
+<div class="wrap"><?php tl_breadcrumbs(); ?><section class="block"><h1><?php echo esc_html(get_post_meta($id, '_tl_h1', true) ?: get_the_title()); ?></h1>
+<div class="contacts"><div><dl><dt>Телефон</dt><dd><a href="<?php echo esc_attr(tl_tel(tl_opt('phone1'))); ?>"><?php echo esc_html(tl_opt('phone1')); ?></a></dd><dt>E-mail</dt><dd><a href="mailto:<?php echo esc_attr(tl_opt('email')); ?>"><?php echo esc_html(tl_opt('email')); ?></a></dd><dt>Адрес</dt><dd><?php echo esc_html(tl_opt('addr')); ?></dd><dt>Время работы</dt><dd><?php echo esc_html(tl_opt('hours')); ?></dd></dl><div class="desc"><?php the_content(); ?></div></div><div><?php tl_form(array()); ?></div></div></section></div>

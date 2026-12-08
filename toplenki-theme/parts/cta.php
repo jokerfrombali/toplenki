@@ -1,0 +1,2 @@
+<?php if (!defined('ABSPATH')) exit; ?>
+<section class="cta"><div><h2>Подберём плёнку и посчитаем стоимость</h2><p>Расскажите, какие окна и что нужно закрыть: от солнца, глаз или ударов. Ответим в рабочее время, при необходимости выедем на замер.</p></div><div><a class="btn btn--lg" data-rfq href="#kp">Получить расчёт</a> <a class="btn btn--lg btn--ghost" href="<?php echo esc_attr(tl_tel(tl_opt('phone1'))); ?>"><?php echo esc_html(tl_opt('phone1')); ?></a></div></section>

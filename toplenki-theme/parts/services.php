@@ -1,0 +1,5 @@
+<?php if (!defined('ABSPATH')) exit; global $post; $id = get_the_ID(); $k = tl_kids($id); ?>
+<div class="wrap"><?php tl_breadcrumbs(); ?><section class="phero phero--img" style="--img:url('<?php echo esc_url(tl_photo('installer')); ?>')"><div><h1><?php echo esc_html(get_post_meta($id, '_tl_h1', true) ?: get_the_title()); ?></h1><p><?php echo esc_html(get_post_meta($id, '_tl_desc', true)); ?></p><div class="phero__cta"><a class="btn btn--lg" data-rfq href="#kp">Вызвать замерщика</a></div></div></section>
+<section class="block"><h2>Что мы клеим</h2><div class="grid"><?php foreach ($k as $post) { setup_postdata($post); get_template_part('parts/card'); } wp_reset_postdata(); ?></div></section>
+<?php $c = trim(get_post_field('post_content', $id)); if ($c): ?><section class="block desc"><?php echo apply_filters('the_content', $c); ?></section><?php endif; get_template_part('parts/cta'); ?>
+<section class="block" id="kp"><h2>Заявка на замер</h2><?php tl_form(array('subject' => 'Монтаж плёнки')); ?></section></div>
