@@ -6,7 +6,6 @@ foreach (array('solntsezashchitnye-plenki', 'broniruyushchie-plenki', 'zerkalnye
 $hubs = ($b = get_page_by_path('blog')) ? tl_kids($b->ID, array('хаб')) : array();
 $tasks = array(array('Балкон и лоджия', 'catalog/solntsezashchitnye-plenki/na-balkon-i-lodzhiyu', 'living'), array('Защита от посторонних глаз', 'catalog/zerkalnye-plenki/ot-postoronnikh-glaz', 'office'), array('Офис и перегородки', 'uslugi/okleyka-steklyannykh-peregorodok', 'interior'), array('Бронирование стёкол', 'uslugi/bronirovanie-stekol-i-okon', 'facade'), array('Автомобильная тонировка', 'catalog/avtomobilnye-plenki', 'car'), array('Монтаж под ключ', 'uslugi', 'installer')); ?>
 <section class="v2hero" style="--hero:url('<?php echo esc_url(tl_photo('hero')); ?>')"><div class="v2hero__bg"></div><div class="v2hero__in"><div class="v2hero__txt">
-  <span class="eyebrow rv"><i></i>Плёнки на окна: от солнца, глаз и ударов</span>
   <?php $hs = tl_home_seo(); ?><h1 class="rv"><?php echo esc_html(!empty($hs['h1']) ? $hs['h1'] : 'Плёнки на окна в Москве и по России'); ?></h1>
   <p class="lead rv">Солнцезащитные, зеркальные, атермальные, бронирующие и декоративные плёнки. Продаём рулоны и отрезы, считаем площадь, клеим под ключ.</p>
   <div class="v2cta rv"><a class="btn btn--lg" data-rfq href="#kp">Получить расчёт за 15 минут</a><a class="btn btn--lg btn--line" href="<?php echo esc_url(home_url('/catalog/')); ?>">Каталог плёнок</a></div></div>
