@@ -115,3 +115,70 @@ body{background:#fbfcfd}
 .v2cta{margin-bottom:0}
 .v2hero__photo{max-height:calc(100svh - 76px - 230px)}
 .hnav a{font-size:16px}
+
+/* ===== мобильная версия: ритм отступов 8/12/16/24 ===== */
+.hphone__i{display:none}
+@media(prefers-reduced-motion:reduce){.v2hero .rv,.v2hero__photo{animation:none!important}.hphone i,.v2hero__photo:before{animation:none}}
+@media(max-width:700px){
+ body{font-size:16px}
+ .wrap{padding:0 16px}
+ .hdr__row{padding:10px 16px;gap:10px}
+ .hdr .logo{font-size:20px;gap:8px}.hdr .logo img{width:38px;height:38px}.hdr .logo small{display:none}
+ .catbtn{margin-left:auto}.catbtn button{padding:0;width:46px;height:46px;justify-content:center;border-radius:14px}.catbtn button span{display:none}
+ .hright{margin-left:0;gap:8px}
+ .hphone{width:46px;height:46px;padding:0;justify-content:center;border-radius:14px;background:var(--ink);color:#fff}.hphone i,.hphone__t{display:none}.hphone__i{display:block}
+ .mega{position:fixed;left:12px;right:12px;top:68px;width:auto;max-height:calc(100svh - 84px);overflow:auto;grid-template-columns:1fr;gap:14px;padding:18px}
+ .v2hero{height:auto;min-height:0;max-height:none;display:block}
+ .v2hero__in{display:flex;flex-direction:column;padding:24px 16px 28px;gap:0;max-width:none}
+ .v2hero__txt{order:1}.v2hero__photo{order:2;margin-top:24px;aspect-ratio:4/3;height:auto;min-height:0;max-height:none;border-radius:22px}
+ .v2stats{order:3;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+ .v2hero h1{font-size:clamp(27px,8vw,34px);line-height:1.12;margin:0 0 14px;text-wrap:balance}
+ .v2hero .lead{font-size:16px;margin:0 0 22px}
+ .v2cta{flex-direction:column;gap:10px}.v2cta .btn{width:100%;text-align:center;padding:15px 20px}
+ .v2stats div{padding:14px 14px;border-radius:16px}.v2stats b{font-size:26px}.v2stats>div>span{font-size:12.5px;line-height:1.3}
+ .v2hero__photo figcaption{left:10px;bottom:10px;right:10px;max-width:none;padding:10px 12px}
+ .marq{padding:12px 0}.marq__t span{font-size:14px;padding:0 16px;gap:32px}
+ .trust{grid-template-columns:1fr;gap:10px;margin:16px 0}
+ .block{padding:20px 16px;margin:0 0 16px;border-radius:20px}
+ .block__head{margin-bottom:14px;gap:8px}
+ h2{font-size:22px;margin-bottom:12px}
+ .tasks,.cats,.grid,.works,.trio,.linkgrid,.process{grid-template-columns:1fr;gap:12px}
+ .works{grid-template-columns:1fr 1fr}.works a{aspect-ratio:4/5}
+ .task{min-height:130px}
+ .people,.split,.contacts,.calc,.cta,.prod{grid-template-columns:1fr;gap:20px}
+ .cta{padding:22px 18px;border-radius:20px}
+ .phero{padding:22px 18px;border-radius:20px;margin:8px 0 16px}
+ .phero h1{font-size:26px}
+ .form{gap:14px}.form .row{grid-template-columns:1fr;gap:14px}
+ .form label{font-size:14px;gap:6px}
+ .form input[type=text],.form input[type=tel],.form input[type=email],.form textarea,.calc input,.calc select{padding:14px;font-size:16px;min-height:50px;border-radius:12px}
+ .form textarea{min-height:110px}
+ .form .btn,.form button[type=submit]{width:100%;padding:16px;font-size:17px;text-align:center}
+ .form .chk{align-items:flex-start;font-size:13px;line-height:1.4}.form .chk input{margin-top:3px;flex:none}
+ .crow{grid-template-columns:1fr 1fr;gap:10px}.crow .x{grid-column:2;justify-self:end;width:46px}
+ .calc__in,.calc__out{padding:18px 16px}
+ .process .step{padding:28px 16px 16px}
+ .tbl{font-size:14px}.tbl th,.tbl td{padding:9px 10px}
+ .ftr{padding-top:32px}.ftr__grid{grid-template-columns:1fr;gap:24px}.ftr__bot{flex-direction:column;gap:6px;padding:16px}
+ .totop{bottom:16px;right:14px}
+ .gallery{columns:2;column-gap:10px}.gal{margin-bottom:10px}
+ .chips{gap:8px}
+ .lb .lbp{left:8px}.lb .lbn{right:8px}
+}
+
+html,body{overflow-x:hidden;max-width:100%}.marq{max-width:100vw;contain:paint}img,svg,video{max-width:100%}
+.ftr a,.ftr span,.desc,h1,h2,h3{overflow-wrap:anywhere}
+/* правки по аудиту отступов */
+.cta .btn--w,.phero .btn--w{color:var(--ink);border-color:var(--ink)}.cta .btn--w:hover{background:var(--ink);color:#fff}
+.cta .btn{margin:0}
+.cta>div:last-child{display:flex;gap:12px;flex-wrap:wrap}
+.form .chk{font-size:14px;line-height:1.45;margin:2px 0 4px}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+@media(max-width:700px){
+ .side--p img,.contacts figure img{aspect-ratio:4/3;object-fit:cover;object-position:center 22%}
+ .cta>div:last-child{flex-direction:column}.cta .btn{width:100%;text-align:center}
+ .crow{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+ .form .chk{font-size:14px}
+ .block h2+p,.block h1+p{margin-top:0}
+}
+.cta .btn.btn--ghost,.phero .btn.btn--ghost{color:var(--ink);border-color:var(--ink);background:transparent}.cta .btn.btn--ghost:hover{background:var(--ink);color:#fff}
