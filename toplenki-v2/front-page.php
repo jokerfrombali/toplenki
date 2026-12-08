@@ -5,11 +5,12 @@ $feat = array();
 foreach (array('solntsezashchitnye-plenki', 'broniruyushchie-plenki', 'zerkalnye-plenki', 'atermalnye-i-teplozashchitnye-plenki') as $s) { $c = get_page_by_path('catalog/' . $s); if ($c) { $k = tl_kids($c->ID, array('товар')); foreach (array_slice($k, 0, 2) as $x) $feat[] = $x; } }
 $hubs = ($b = get_page_by_path('blog')) ? tl_kids($b->ID, array('хаб')) : array();
 $tasks = array(array('Балкон и лоджия', 'catalog/solntsezashchitnye-plenki/na-balkon-i-lodzhiyu', 'living'), array('Защита от посторонних глаз', 'catalog/zerkalnye-plenki/ot-postoronnikh-glaz', 'office'), array('Офис и перегородки', 'uslugi/okleyka-steklyannykh-peregorodok', 'interior'), array('Бронирование стёкол', 'uslugi/bronirovanie-stekol-i-okon', 'facade'), array('Автомобильная тонировка', 'catalog/avtomobilnye-plenki', 'car'), array('Монтаж под ключ', 'uslugi', 'installer')); ?>
-<section class="v2hero" style="--hero:url('<?php echo esc_url(tl_photo('hero')); ?>')"><div class="v2hero__bg" data-par></div><div class="v2hero__in">
+<section class="v2hero" style="--hero:url('<?php echo esc_url(tl_photo('hero')); ?>')"><div class="v2hero__bg"></div><div class="v2hero__in"><div class="v2hero__txt">
   <span class="eyebrow rv"><i></i>Плёнки на окна: от солнца, глаз и ударов</span>
   <?php $hs = tl_home_seo(); ?><h1 class="rv"><?php echo esc_html(!empty($hs['h1']) ? $hs['h1'] : 'Плёнки на окна в Москве и по России'); ?></h1>
   <p class="lead rv">Солнцезащитные, зеркальные, атермальные, бронирующие и декоративные плёнки. Продаём рулоны и отрезы, считаем площадь, клеим под ключ.</p>
-  <div class="v2cta rv"><a class="btn btn--lg" data-rfq href="#kp">Получить расчёт за 15 минут</a><a class="btn btn--lg btn--line" href="<?php echo esc_url(home_url('/catalog/')); ?>">Каталог плёнок</a></div>
+  <div class="v2cta rv"><a class="btn btn--lg" data-rfq href="#kp">Получить расчёт за 15 минут</a><a class="btn btn--lg btn--line" href="<?php echo esc_url(home_url('/catalog/')); ?>">Каталог плёнок</a></div></div>
+  <figure class="v2hero__photo"><img src="<?php echo esc_url(tl_photo('installer')); ?>" alt="Мастер клеит плёнку на стекло автомобиля" width="1200" height="800"><figcaption><b>Монтаж под ключ</b>мастер клеит плёнку аккуратно, без пузырей</figcaption></figure>
   <div class="v2stats"><div><b data-count="1820" data-plain="1" data-suf=" мм">0</b><span>ширина рулона до 1,82 м</span></div><div><b data-count="107" data-suf="+">0</b><span>плёнок в каталоге</span></div><div><b data-count="34" data-suf=" объекта">0</b><span>реальных работ в портфолио</span></div><div><b data-count="15" data-suf=" мин">0</b><span>на расчёт стоимости</span></div></div>
 </div></section>
 <div class="marq" aria-hidden="true"><div class="marq__t"><?php for ($i = 0; $i < 2; $i++): ?><span>Солнцезащитные</span><span>Зеркальные</span><span>Атермальные</span><span>Бронирующие</span><span>Матовые</span><span>Автомобильные</span><span>Монтаж под ключ</span><?php endfor; ?></div></div>
