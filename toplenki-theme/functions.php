@@ -265,3 +265,11 @@ add_action('template_redirect', function () {
     foreach (array('uslugi' => 'Услуги монтажа', 'prices' => 'Цены', 'calculator' => 'Калькулятор плёнки', 'blog' => 'База знаний', 'opt' => 'Опт', 'faq' => 'Частые вопросы') as $s => $t) { $p = get_page_by_path($s); if ($p) echo "- [$t](" . get_permalink($p) . ")\n"; }
     exit;
 });
+
+/* ---------- портфолио: реальные фото объектов ---------- */
+function tl_work() {
+    static $w = null;
+    if ($w === null) { $f = get_template_directory() . '/work.json'; $w = is_file($f) ? json_decode(file_get_contents($f), true) : array(); }
+    return $w ?: array();
+}
+function tl_work_url($f) { return get_template_directory_uri() . '/assets/work/' . $f; }

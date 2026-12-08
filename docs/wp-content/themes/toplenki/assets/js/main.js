@@ -22,6 +22,19 @@
       i.value = o;
     });
   });
+  var wf = $('#wfilter');
+  if (wf) wf.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    $$('#wfilter .chip').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+    $$('#gallery .gal').forEach(function (g) { g.classList.toggle('hide', !!b.dataset.c && g.dataset.c !== b.dataset.c); });
+  });
+  var gal = $('#gallery');
+  if (gal) {
+    var lb = document.createElement('div'); lb.className = 'lb'; lb.innerHTML = '<button type="button" aria-label="Закрыть">×</button><img alt=""><p></p>'; document.body.appendChild(lb);
+    gal.addEventListener('click', function (e) { var a = e.target.closest('.gal'); if (!a) return; e.preventDefault(); $('img', lb).src = a.href; $('p', lb).textContent = a.dataset.cap; lb.classList.add('on'); });
+    lb.addEventListener('click', function () { lb.classList.remove('on'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('on'); });
+  }
   var calc = $('#calc');
   if (calc) {
     var rows = $('#calcrows');

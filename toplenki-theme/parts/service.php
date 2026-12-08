@@ -1,8 +1,8 @@
-<?php if (!defined('ABSPATH')) exit; $id = get_the_ID(); $h1 = get_post_meta($id, '_tl_h1', true) ?: get_the_title(); ?>
+<?php if (!defined('ABSPATH')) exit; $id = get_the_ID(); $sl = get_post_field('post_name'); $wm = array('okleyka-steklyannykh-peregorodok' => 'w14.jpg', 'tonirovka-okon-v-ofise' => 'w21.jpg', 'tonirovka-balkona-i-lodzhii' => 'w37.jpg', 'tonirovka-okon-v-chastnom-dome' => 'w35.jpg', 'tonirovka-fasadov-i-vitrin' => 'w39.jpg', 'tonirovka-okon-v-kvartire' => 'w40.jpg', 'bronirovanie-stekol-i-okon' => 'w50.jpg', 'demontazh-plenki-s-okon' => 'w44.jpg'); $sp = isset($wm[$sl]) ? tl_work_url($wm[$sl]) : tl_photo('team'); $h1 = get_post_meta($id, '_tl_h1', true) ?: get_the_title(); ?>
 <div class="wrap"><?php tl_breadcrumbs(); ?>
 <section class="phero phero--img" style="--img:url('<?php echo esc_url(tl_photo('installer')); ?>')"><div><h1><?php echo esc_html($h1); ?></h1><p><?php echo esc_html(get_post_meta($id, '_tl_desc', true)); ?></p>
 <div class="phero__cta"><a class="btn btn--lg" data-rfq href="#kp">Вызвать замерщика</a><a class="btn btn--lg btn--ghost" href="<?php echo esc_attr(tl_tel(tl_opt('phone1'))); ?>"><?php echo esc_html(tl_opt('phone1')); ?></a></div></div></section>
 <section class="trust"><div><b>Замер и расчёт</b>считаем площадь, подбираем плёнку</div><div><b>Монтаж под ключ</b>Москва и Московская область</div><div><b>Гарантия</b>на плёнку и работу</div><div><b>Сертификаты</b>документы на материалы</div></section>
-<article class="block desc"><figure class="side"><img src="<?php echo esc_url(tl_photo($id % 2 ? 'family' : 'team')); ?>" alt="" loading="lazy" width="1200" height="800"></figure><?php the_content(); ?></article>
+<article class="block desc"><figure class="side"><img src="<?php echo esc_url($sp); ?>" alt="<?php echo esc_attr($h1); ?>" loading="lazy"></figure><?php the_content(); ?></article>
 <?php get_template_part('parts/related'); get_template_part('parts/cta'); ?>
 <section class="block" id="kp"><h2>Заявка на замер</h2><?php tl_form(array('subject' => $h1)); ?></section></div>
