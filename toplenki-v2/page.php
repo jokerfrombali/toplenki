@@ -6,6 +6,7 @@ $part = isset($map[$type]) ? $map[$type] : 'generic';
 if ($slug === 'prices') $part = 'prices';
 if ($slug === 'kontakty') $part = 'contacts';
 if ($slug === 'portfolio') $part = 'portfolio';
+if ($slug === 'catalog' && !get_post_field('post_parent')) $part = 'shop';
 if ($slug === 'faq') $part = 'faq';
 if ($slug === 'blog' && !get_post_field('post_parent')) $part = 'blog';
 if ($slug === 'uslugi' && !get_post_field('post_parent')) $part = 'services';

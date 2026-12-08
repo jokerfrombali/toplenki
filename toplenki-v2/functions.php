@@ -313,3 +313,13 @@ function tl_cat_photo($slug) {
 add_action('wp_head', function () {
     echo '<script>window.TLSEARCH=' . wp_json_encode(array('index' => get_theme_file_uri('assets/search.json'), 'home' => home_url('/'))) . ';</script>';
 }, 1);
+
+function tl_top_slug($id) { $a = array_reverse(get_post_ancestors($id)); return isset($a[1]) ? get_post_field('post_name', $a[1]) : ''; }
+function tl_fmt($id) {
+    $pr = tl_price_range($id); $f = array();
+    if ($pr) foreach ($pr[2] as $r) { if (preg_match('/[xх]\s*3\s*м/ui', $r[0]) || preg_match('/[xх]\s*(1|2|5)\s*м/ui', $r[0])) $f['cut'] = 1; else $f['roll'] = 1; }
+    return implode(' ', array_keys($f));
+}
+add_action('wp_enqueue_scripts', function () {
+    wp_enqueue_script('tl-catalog', get_template_directory_uri() . '/assets/js/catalog.js', array(), TL_VER . '.' . filemtime(get_template_directory() . '/assets/js/catalog.js'), array('strategy' => 'defer', 'in_footer' => true));
+}, 20);
