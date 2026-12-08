@@ -8,14 +8,12 @@ $tasks = array(array('Балкон и лоджия', 'catalog/solntsezashchitnye
 <section class="v2hero" style="--hero:url('<?php echo esc_url(tl_photo('hero')); ?>')"><div class="v2hero__bg"></div><div class="v2hero__in"><div class="v2hero__txt">
   <?php $hs = tl_home_seo(); ?><h1 class="rv"><?php echo esc_html(!empty($hs['h1']) ? $hs['h1'] : 'Плёнки на окна в Москве и по России'); ?></h1>
   <p class="lead rv">Солнцезащитные, зеркальные, атермальные, бронирующие и декоративные плёнки. Продаём рулоны и отрезы, считаем площадь, клеим под ключ.</p>
-  <div class="v2cta rv"><a class="btn btn--lg" data-rfq href="#kp">Получить расчёт за 15 минут</a><a class="btn btn--lg btn--line" href="<?php echo esc_url(home_url('/catalog/')); ?>">Каталог плёнок</a></div></div>
+  <div class="v2cta rv"><a class="btn btn--lg" data-rfq href="#kp">Получить расчёт за 15 минут</a><a class="btn btn--lg btn--line" href="<?php echo esc_url(home_url('/catalog/')); ?>">Выбрать плёнку</a></div></div>
   <figure class="v2hero__photo"><img src="<?php echo esc_url(tl_photo('installer')); ?>" alt="Мастер клеит плёнку на стекло автомобиля" width="1200" height="800"><figcaption><b>Монтаж под ключ</b>мастер клеит плёнку аккуратно, без пузырей</figcaption></figure>
   <div class="v2stats"><div><b data-count="1820" data-plain="1" data-suf=" мм">0</b><span>ширина рулона до 1,82 м</span></div><div><b data-count="107" data-suf="+">0</b><span>плёнок в каталоге</span></div><div><b data-count="34" data-suf=" объекта">0</b><span>реальных работ в портфолио</span></div><div><b data-count="15" data-suf=" мин">0</b><span>на расчёт стоимости</span></div></div>
 </div></section>
 <div class="marq" aria-hidden="true"><div class="marq__t"><?php for ($i = 0; $i < 2; $i++): ?><span>Солнцезащитные</span><span>Зеркальные</span><span>Атермальные</span><span>Бронирующие</span><span>Матовые</span><span>Автомобильные</span><span>Монтаж под ключ</span><?php endfor; ?></div></div>
 <div class="wrap">
-<section class="trust rv"><div><b>Рулоны 1,23 / 1,52 / 1,82 м</b>и отрезы 1,52×3 м</div><div><b>Монтаж в Москве и МО</b>замер и работа под ключ</div><div><b>Опт и доставка по РФ</b>отгрузка транспортными компаниями</div><div><b>Документы</b>сертификаты и паспорта на плёнки</div></section>
-
 <section class="block"><div class="block__head"><h2>Подберите плёнку под задачу</h2></div><div class="tasks">
 <?php foreach ($tasks as $t): $p = get_page_by_path($t[1]); if (!$p) continue; ?><a class="task" href="<?php echo esc_url(get_permalink($p)); ?>" style="--img:url('<?php echo esc_url(tl_photo($t[2])); ?>')"><span><?php echo esc_html($t[0]); ?></span></a><?php endforeach; ?></div></section>
 
