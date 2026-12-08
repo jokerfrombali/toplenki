@@ -36,6 +36,7 @@ add_action('after_setup_theme', function () {
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('tl-style', get_stylesheet_uri(), array(), TL_VER);
     wp_enqueue_style('tl-v2', get_template_directory_uri() . '/assets/css/v2.css', array('tl-style'), TL_VER);
+    wp_enqueue_script('tl-shop', get_template_directory_uri() . '/assets/js/shop.js', array(), TL_VER . '.' . filemtime(get_template_directory() . '/assets/js/shop.js'), array('strategy' => 'defer', 'in_footer' => true));
     wp_enqueue_script('tl-v2', get_template_directory_uri() . '/assets/js/v2.js', array(), TL_VER, array('strategy' => 'defer', 'in_footer' => true));
     wp_enqueue_style('tl-v2', get_template_directory_uri() . '/assets/css/v2.css', array('tl-style'), TL_VER);
     wp_enqueue_script('tl-v2', get_template_directory_uri() . '/assets/js/v2.js', array(), TL_VER, array('strategy' => 'defer', 'in_footer' => true));
@@ -277,3 +278,28 @@ function tl_work() {
     return $w ?: array();
 }
 function tl_work_url($f) { return get_template_directory_uri() . '/assets/work/' . $f; }
+
+/* ---------- магазин: приём заказов ---------- */
+add_action('wp_head', function () {
+    echo '<script>window.TLSHOP=' . wp_json_encode(array('ajax' => admin_url('admin-post.php'), 'nonce' => wp_create_nonce('tl_order'), 'tel' => tl_tel(tl_opt('phone1')), 'phone' => tl_opt('phone1'))) . ';</script>';
+}, 1);
+add_action('admin_post_nopriv_tl_order', 'tl_order'); add_action('admin_post_tl_order', 'tl_order');
+function tl_order() {
+    $out = function ($a, $code = 200) { wp_send_json($a, $code); };
+    if (!empty($_POST['website'])) $out(array('ok' => true, 'num' => 'X'));
+    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'tl_order')) $out(array('ok' => false, 'err' => 'nonce'), 403);
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? md5($_SERVER['REMOTE_ADDR']) : 'x';
+    if (get_transient('tl_ro_' . $ip)) $out(array('ok' => false, 'err' => 'rate'), 429);
+    $g = function ($k) { return sanitize_text_field(wp_unslash($_POST[$k] ?? '')); };
+    $name = $g('name'); $phone = $g('phone');
+    if (strlen(preg_replace('/\D/', '', $phone)) < 10) $out(array('ok' => false, 'err' => 'phone'), 422);
+    $items = json_decode(wp_unslash($_POST['items'] ?? '[]'), true); if (!is_array($items) || !$items) $out(array('ok' => false, 'err' => 'items'), 422);
+    set_transient('tl_ro_' . $ip, 1, 10);
+    $lines = array(); $sum = 0;
+    foreach (array_slice($items, 0, 50) as $it) { $q = max(1, min(999, (int) ($it['qty'] ?? 1))); $p = max(0, (int) ($it['price'] ?? 0)); $sum += $q * $p; $lines[] = sanitize_text_field($it['name'] ?? '') . ' · ' . sanitize_text_field($it['size'] ?? '') . ' · ' . $q . ' шт. × ' . tl_money($p); }
+    $num = date('ymd') . '-' . wp_rand(100, 999);
+    $body = "Заказ № $num" . ($g('kind') === 'oneclick' ? ' (в 1 клик)' : '') . "\nПокупатель: " . $g('type') . "\nИмя: $name\nТелефон: $phone\nE-mail: " . $g('email') . "\nКомпания: " . $g('company') . ' ИНН ' . $g('inn') . "\nДоставка: " . $g('delivery') . "\nАдрес: " . $g('address') . "\nОплата: " . $g('pay') . "\nКомментарий: " . sanitize_textarea_field(wp_unslash($_POST['msg'] ?? '')) . "\n\nПозиции:\n" . implode("\n", $lines) . "\n\nИтого (ориентир): " . tl_money($sum);
+    wp_insert_post(array('post_type' => 'tl_lead', 'post_status' => 'publish', 'post_title' => 'Заказ ' . $num . ' · ' . $name . ' · ' . $phone, 'post_content' => $body));
+    wp_mail(tl_opt('rfq_to') ?: get_option('admin_email'), 'Заказ ' . $num . ' с сайта ТОП плёнки', $body);
+    $out(array('ok' => true, 'num' => $num));
+}

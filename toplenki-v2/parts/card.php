@@ -1,6 +1,9 @@
 <?php if (!defined('ABSPATH')) exit; $id = get_the_ID(); $t = tl_type($id); $pr = $t === 'товар' ? tl_price_range($id) : null; ?>
-<a class="card" href="<?php the_permalink(); ?>">
-  <?php if ($t === 'товар'): ?><div class="card__sw" style="background:<?php echo esc_attr(tl_swatch(get_post_meta($id, '_tl_tone', true))); ?>"></div><?php endif; ?>
-  <div class="card__body"><span class="card__name"><?php the_title(); ?></span>
-  <?php if ($t === 'товар'): ?><span class="card__price"><?php echo $pr ? 'от ' . esc_html(tl_money($pr[0])) : 'Цена по запросу'; ?></span><?php else: ?><span class="card__go">Открыть →</span><?php endif; ?></div>
-</a>
+<?php if ($t === 'товар'): $first = $pr ? $pr[2][0] : null; $sw = tl_swatch(get_post_meta($id, '_tl_tone', true)); ?>
+<div class="card card--shop"><a class="card__main" href="<?php the_permalink(); ?>"><div class="card__sw" style="background:<?php echo esc_attr($sw); ?>"></div>
+  <div class="card__body"><span class="card__name"><?php the_title(); ?></span></div></a>
+  <div class="card__foot"><div><span class="card__price"><?php echo $pr ? esc_html(tl_money($pr[0])) : 'Цена по запросу'; ?></span><?php if ($first): ?><small><?php echo esc_html($first[0]); ?></small><?php endif; ?></div>
+  <?php if ($first): ?><button type="button" class="card__buy" data-add data-id="<?php echo (int) $id; ?>" data-name="<?php echo esc_attr(get_the_title()); ?>" data-size="<?php echo esc_attr($first[0]); ?>" data-price="<?php echo (int) $first[1]; ?>" data-url="<?php echo esc_url(get_permalink()); ?>" data-tone="<?php echo esc_attr($sw); ?>" aria-label="В корзину: <?php echo esc_attr(get_the_title()); ?>"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.600 7.600-1.400 2.400c-.1.300-.2.600-.2 1 0 1.100.9 2 2 2h12v-2H7.400a.25.25 0 0 1-.2-.4L8.100 13h7.500c.8 0 1.400-.4 1.700-1l3.600-6.500A1 1 0 0 0 20 4H5.200l-.9-2H1z"/></svg><span>В корзину</span></button><?php else: ?><a class="card__buy" href="<?php the_permalink(); ?>"><span>Подробнее</span></a><?php endif; ?></div></div>
+<?php else: ?>
+<a class="card" href="<?php the_permalink(); ?>"><div class="card__body"><span class="card__name"><?php the_title(); ?></span><span class="card__go">Открыть →</span></div></a>
+<?php endif; ?>
