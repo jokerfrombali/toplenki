@@ -1,0 +1,23 @@
+# ТОП плёнки
+
+> Оконные, солнцезащитные, зеркальные, атермальные, бронирующие и автомобильные плёнки: продажа рулонов и отрезов, монтаж в Москве и МО, опт, доставка по России.
+
+- Телефон: +7 (919) 777-20-45
+- E-mail: info@example.ru
+- Время работы: Пн–Пт 9:00–18:00
+
+## Разделы
+- [Архитектурные плёнки для окон и фасадов](/toplenki/v2/catalog/arkhitekturnye-plenki/)
+- [Солнцезащитные плёнки на окна](/toplenki/v2/catalog/solntsezashchitnye-plenki/)
+- [Зеркальные плёнки на окна с односторонней видимостью](/toplenki/v2/catalog/zerkalnye-plenki/)
+- [Атермальные и теплозащитные плёнки на окна](/toplenki/v2/catalog/atermalnye-i-teplozashchitnye-plenki/)
+- [Бронирующие и защитные плёнки на стёкла (К4, А1, А2, А3)](/toplenki/v2/catalog/broniruyushchie-plenki/)
+- [Декоративные и матовые плёнки на стекло](/toplenki/v2/catalog/dekorativnye-i-matovye-plenki/)
+- [Автомобильные тонировочные плёнки](/toplenki/v2/catalog/avtomobilnye-plenki/)
+- [Инструменты и расходники для тонировки окон](/toplenki/v2/catalog/instrumenty-dlya-tonirovki/)
+- [Услуги монтажа](/toplenki/v2/uslugi/)
+- [Цены](/toplenki/v2/prices/)
+- [Калькулятор плёнки](/toplenki/v2/calculator/)
+- [База знаний](/toplenki/v2/blog/)
+- [Опт](/toplenki/v2/opt/)
+- [Частые вопросы](/toplenki/v2/faq/)

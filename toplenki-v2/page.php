@@ -1,0 +1,13 @@
+<?php if (!defined('ABSPATH')) exit;
+get_header(); the_post();
+$type = tl_type(); $slug = get_post_field('post_name');
+$map = array('категория' => 'category', 'подкатегория' => 'category', 'товар' => 'product', 'услуга' => 'service', 'хаб' => 'hub', 'статья' => 'article', 'инструмент' => 'calculator');
+$part = isset($map[$type]) ? $map[$type] : 'generic';
+if ($slug === 'prices') $part = 'prices';
+if ($slug === 'kontakty') $part = 'contacts';
+if ($slug === 'portfolio') $part = 'portfolio';
+if ($slug === 'faq') $part = 'faq';
+if ($slug === 'blog' && !get_post_field('post_parent')) $part = 'blog';
+if ($slug === 'uslugi' && !get_post_field('post_parent')) $part = 'services';
+get_template_part('parts/' . $part);
+get_footer();

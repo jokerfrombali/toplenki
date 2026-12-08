@@ -1,0 +1,3 @@
+<?php if (!defined('ABSPATH')) exit; $id = get_the_ID(); $hubs = tl_kids($id, array('хаб')); ?>
+<div class="wrap"><?php tl_breadcrumbs(); ?><section class="phero"><div><h1><?php echo esc_html(get_post_meta($id, '_tl_h1', true) ?: get_the_title()); ?></h1><p><?php echo esc_html(get_post_meta($id, '_tl_desc', true)); ?></p></div></section>
+<section class="block"><div class="grid"><?php foreach ($hubs as $h): $n = count(tl_kids($h->ID, array('статья'))); ?><a class="card" href="<?php echo esc_url(get_permalink($h)); ?>"><div class="card__body"><span class="card__name"><?php echo esc_html($h->post_title); ?></span><span class="card__go"><?php echo (int) $n; ?> материалов →</span></div></a><?php endforeach; ?></div></section><?php get_template_part('parts/cta'); ?></div>

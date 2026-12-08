@@ -1,0 +1,3 @@
+<?php if (!defined('ABSPATH')) exit; $id = get_the_ID(); ?>
+<div class="wrap"><?php tl_breadcrumbs(); ?><article class="block"><h1><?php echo esc_html(get_post_meta($id, '_tl_h1', true) ?: get_the_title()); ?></h1><div class="desc"><?php if (in_array(get_post_field('post_name'), array('o-kompanii', 'garantiya', 'dostavka-i-oplata', 'opt'), true)): ?><figure class="side"><img src="<?php echo esc_url(tl_photo('team')); ?>" alt="Команда за обсуждением заказа" loading="lazy" width="1200" height="800"></figure><?php endif; the_content(); ?></div></article>
+<?php get_template_part('parts/related'); get_template_part('parts/cta'); ?><section class="block" id="kp"><h2>Оставить заявку</h2><?php tl_form(array()); ?></section></div>
